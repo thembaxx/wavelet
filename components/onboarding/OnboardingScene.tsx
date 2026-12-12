@@ -27,11 +27,11 @@ export function OnboardingScene(props: Props) {
   const latest = useRef(props);
   const sync = useRef<(() => void) | null>(null);
   const [localInspectionProgress, setLocalInspectionProgress] = useState(0);
-  latest.current = {
-    ...props,
-    inspectionProgress: props.inspectionProgress ?? localInspectionProgress,
-  };
   useEffect(() => {
+    latest.current = {
+      ...props,
+      inspectionProgress: props.inspectionProgress ?? localInspectionProgress,
+    };
     sync.current?.();
   }, [props, localInspectionProgress]);
 
